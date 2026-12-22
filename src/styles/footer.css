@@ -22,17 +22,18 @@
   max-width: 264px;
   margin: 30.6px 0 0;
   font: var(--fw-regular) var(--fs-body)/var(--lh-footer) var(--font-sans);
-  color: var(--c-grey);
+  color: var(--c-grey-light);
 }
 .footer__email {
   margin-top: 24px;
   font: var(--fw-bold) var(--fs-body)/var(--lh-footer) var(--font-sans);
-  color: var(--c-blue);
-  text-decoration: none;
+  color: var(--c-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
   overflow-wrap: anywhere;
   transition: color 150ms;
 }
-.footer__email:hover { color: var(--c-white); }
+.footer__email:hover { color: var(--c-grey-light); }
 
 .footer__col { min-width: 0; }
 .footer__title {
@@ -50,7 +51,7 @@
   display: inline-block;
   padding: 7px 0;
   font: var(--fw-regular) var(--fs-body)/30px var(--font-sans);
-  color: var(--c-grey);
+  color: var(--c-grey-light);
   text-decoration: none;
   transition: color 150ms;
 }

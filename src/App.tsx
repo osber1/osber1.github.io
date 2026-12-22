@@ -1,5 +1,5 @@
 import { Component, useEffect, type ReactNode } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -8,6 +8,7 @@ import PostPage from './pages/PostPage'
 import ProjectsPage from './pages/ProjectsPage'
 import LinksPage from './pages/LinksPage'
 import NotFound from './pages/NotFound'
+import { usePageTransition } from './hooks/usePageTransition'
 import { useReveal } from './hooks/useReveal'
 import { ErrorBand } from './pages/PageBand'
 
@@ -31,15 +32,16 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
     if (!this.state.error) return this.props.children
     return (
       <ErrorBand title="Something went wrong" lead="Reload the page, or go back home." detail={String(this.state.error.stack || this.state.error)}>
-        <a className="pill pill--primary" href="/">BACK HOME</a>
+        <a className="pill pill--primary" href="/">Back home</a>
       </ErrorBand>
     )
   }
 }
 
 export default function App() {
-  useReveal()
-  const { pathname, hash } = useLocation()
+  const location = usePageTransition()
+  const { pathname, hash } = location
+  useReveal(pathname)
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
@@ -56,7 +58,7 @@ export default function App() {
     <>
       <Header />
       <ErrorBoundary key={pathname}>
-        <Routes>
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<PostPage />} />

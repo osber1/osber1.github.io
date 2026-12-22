@@ -6,7 +6,7 @@
     },
     {
       "id": "id_handbooks",
-      "title": "Handbooks and Cheatsheets"
+      "title": "Handbooks"
     },
     {
       "id": "id_training",
@@ -56,12 +56,6 @@
     },
     {
       "category": "id_usefullink",
-      "title": "Documentations",
-      "url": "https://devdocs.io",
-      "info": "Many different documentation in one place."
-    },
-    {
-      "category": "id_usefullink",
       "title": "Kubetools",
       "url": "https://collabnix.github.io/kubetools",
       "info": "A Curated List of Kubernetes Tools"
@@ -88,43 +82,43 @@
       "category": "id_training",
       "title": "Hacksplaining",
       "url": "https://www.hacksplaining.com",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_training",
       "title": "Codingame",
       "url": "https://www.codingame.com",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_training",
       "title": "Codesignal",
       "url": "https://app.codesignal.com",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_training",
       "title": "Hackerrank",
       "url": "https://www.hackerrank.com",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_training",
       "title": "Leetcode",
       "url": "https://leetcode.com",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_training",
       "title": "Codewars",
       "url": "https://www.codewars.com",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_training",
       "title": "Codegym",
       "url": "https://codegym.cc",
-      "info": "Codining games."
+      "info": "Coding games."
     },
     {
       "category": "id_blogs",

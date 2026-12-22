@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 interface Props {
   href: string
   children: ReactNode
-  variant: 'outline' | 'primary'
+  variant: 'outline' | 'primary' | 'light'
   title?: string
 }
 

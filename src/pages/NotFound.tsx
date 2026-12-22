@@ -4,7 +4,7 @@ import PillLink from '../components/ui/PillLink'
 export default function NotFound() {
   return (
     <ErrorBand eyebrow="Error 404" title="Page not found" lead="That page doesn't exist.">
-      <PillLink href="/" variant="primary">BACK HOME</PillLink>
+      <PillLink href="/" variant="primary">Back home</PillLink>
     </ErrorBand>
   )
 }

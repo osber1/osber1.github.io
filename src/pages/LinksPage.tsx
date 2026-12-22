@@ -23,7 +23,7 @@ export default function LinksPage() {
   const visible = groups.filter(g => g.items.length)
   return (
     <main>
-      <PageBand eyebrow={profile.links.eyebrow} title={profile.links.title} />
+      <PageBand title={profile.links.title} />
       <div className="page-content">
         <div className="container">
           <nav aria-label="Link categories">

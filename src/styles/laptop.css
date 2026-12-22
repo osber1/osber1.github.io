@@ -1,0 +1,288 @@
+/* Hero laptop: CSS 3D panels drawn at a fixed size and scaled as one piece.
+   Every panel is 640 wide and 410 deep or high; letterFall.ts uses the same numbers.
+   --p is the scroll progress: 0 open, 1 turned and closed. */
+.laptop {
+  --p: 0;
+  --laptop-w: min(112vw, 700px);
+  --laptop-code: 26px;
+  --laptop-drift: 40px;
+  position: relative;
+  z-index: 1;
+  width: var(--laptop-w);
+  aspect-ratio: 860 / 640;
+  margin: 8px 0 0 calc(50% - 0.5 * var(--laptop-w));
+  transform: translateY(calc(var(--p) * var(--laptop-drift)));
+}
+.laptop::before {
+  content: '';
+  position: absolute;
+  inset: -12% -14%;
+  background: radial-gradient(closest-side, var(--c-blue) 30%, transparent);
+}
+.laptop__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 860px;
+  height: 640px;
+  perspective: 1900px;
+  transform: scale(tan(atan2(var(--laptop-w), 860px)));
+  transform-origin: 0 0;
+}
+.laptop__stage * { box-sizing: border-box; }
+/* The body's origin is the middle of the hinge */
+.laptop__body {
+  position: absolute;
+  top: 440px;
+  left: 430px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  /* last step puts the turning point in the middle of the base, not on the hinge */
+  transform:
+    translateZ(calc(-450px * var(--p)))
+    rotateX(calc(-16deg - 22deg * var(--p)))
+    rotateY(calc(-24deg + 180deg * var(--p)))
+    translateZ(-205px);
+}
+.laptop__deck,
+.laptop__edge,
+.laptop__lid,
+.laptop__fall {
+  position: absolute;
+  left: -320px;
+  width: 640px;
+}
+
+/* ---------- base ---------- */
+.laptop__deck {
+  top: 0;
+  height: 410px;
+  border-radius: 0 0 18px 18px;
+  background:
+    url('../assets/metal-grain.svg'),
+    radial-gradient(ellipse at 30% 100%, rgba(255, 255, 255, 0.16), transparent 60%),
+    linear-gradient(#4b4b4d, #5d5d60);
+  box-shadow: inset 0 0 0 1.5px #85858a;
+  transform: rotateX(90deg);
+  transform-origin: 50% 0;
+}
+.laptop__hinge {
+  position: absolute;
+  top: 0;
+  left: 70px;
+  right: 70px;
+  height: 12px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#000, #2c2c2e);
+}
+.laptop__keys {
+  position: absolute;
+  top: 28px;
+  left: 52px;
+  right: 52px;
+  height: 212px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #0b0b0c;
+  box-shadow: 0 1px 0 #7b7b80, inset 0 2px 5px #000;
+}
+.laptop__row {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+}
+.laptop__row:first-child { flex: 0.6; }
+.laptop__key {
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 5px;
+  background: linear-gradient(#303033, #1c1c1e);
+  box-shadow: inset 0 1px 0 #55555a, 0 2px 0 #000;
+  font: 500 12px/1 var(--font-sans);
+  color: #b5b5ba;
+}
+.laptop__row:first-child .laptop__key { font-size: 8px; }
+.laptop__speaker {
+  position: absolute;
+  top: 30px;
+  width: 26px;
+  height: 208px;
+  background: radial-gradient(circle, #121213 1.3px, transparent 1.7px) 0 0 / 6.5px 6.5px;
+}
+.laptop__speaker--left { left: 15px; }
+.laptop__speaker--right { right: 15px; }
+.laptop__trackpad {
+  position: absolute;
+  bottom: 16px;
+  left: 195px;
+  width: 250px;
+  height: 142px;
+  border-radius: 11px;
+  background: linear-gradient(155deg, #6a6a6e, #525255);
+  box-shadow: 0 0 0 1.5px #333336, inset 0 1px 0 #8c8c91;
+}
+.laptop__edge {
+  top: 0;
+  height: 14px;
+  background: linear-gradient(#a3a3a8, #5c5c60 22%, #2b2b2d);
+}
+/* thumb notch for opening the lid */
+.laptop__edge--front {
+  background:
+    radial-gradient(ellipse 60px 7px at 50% 0, #1a1a1b 90%, transparent),
+    linear-gradient(#a3a3a8, #5c5c60 22%, #2b2b2d);
+  left: -302px;
+  width: 604px;
+  transform: translateZ(410px);
+}
+/* the walls stop 18px (the corner radius) short of the front corners */
+.laptop__edge--left,
+.laptop__edge--right {
+  left: -196px;
+  width: 392px;
+}
+.laptop__corner {
+  position: absolute;
+  top: 0;
+  left: -3.2px;
+  width: 6.4px;
+  height: 14px;
+  background: linear-gradient(#a3a3a8, #5c5c60 22%, #2b2b2d);
+}
+.laptop__edge--left::after,
+.laptop__edge--right::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 78px;
+  height: 6px;
+  background:
+    linear-gradient(#0a0a0a 0 0) 0 0 / 26px 6px no-repeat,
+    linear-gradient(#0a0a0a 0 0) 38px 0 / 14px 6px no-repeat,
+    linear-gradient(#0a0a0a 0 0) 64px 0 / 14px 6px no-repeat;
+}
+.laptop__edge--left::after { left: 36px; }
+.laptop__edge--right::after { right: 36px; }
+.laptop__edge--left { transform: translateZ(196px) rotateY(-90deg) translateZ(320px); }
+.laptop__edge--right { transform: translateZ(196px) rotateY(90deg) translateZ(320px); }
+
+/* ---------- lid ---------- */
+.laptop__lid {
+  bottom: 2px;
+  height: 410px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(14deg - 104deg * var(--p)));
+  transform-origin: 50% 100%;
+}
+.laptop__screen,
+.laptop__shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px 18px 0 0;
+  backface-visibility: hidden;
+}
+.laptop__shell {
+  display: grid;
+  place-items: center;
+  background:
+    url('../assets/metal-grain.svg'),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.2) 48%, transparent 66%),
+    linear-gradient(160deg, #707074, #424245);
+  box-shadow: inset 0 0 0 2px #929297;
+  font: var(--fw-bold) 44px/1 var(--font-sans);
+  color: #e9e9ec;
+  text-shadow: 0 -1px 0 #2a2a2c;
+  transform: translateZ(-7px) rotateY(180deg);
+}
+.laptop__screen {
+  overflow: hidden;
+  padding: 40px 0 0 38px;
+  border: 12px solid #000;
+  background: linear-gradient(160deg, #232326, #161617);
+  box-shadow: 0 0 0 2px #7b7b80;
+  font: 500 var(--laptop-code)/1.5 var(--font-mono);
+  color: var(--c-white);
+  white-space: pre;
+}
+.laptop__screen p {
+  position: relative;
+  margin: 0;
+}
+.laptop__notch {
+  position: absolute;
+  top: -1px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 17px;
+  border-radius: 0 0 8px 8px;
+  background: radial-gradient(circle at 50% 45%, #2c2c4a 2px, #000 3px);
+}
+.laptop__glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 52%, rgba(255, 255, 255, 0.07) 52.3%, rgba(255, 255, 255, 0.02) 78%, transparent 78.3%);
+}
+.laptop__prompt { color: var(--c-grey); }
+.laptop__typed {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: laptop-type 900ms steps(17) 400ms backwards;
+}
+.laptop__status {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--c-blue);
+}
+.laptop__line {
+  --i: 0;
+  animation: laptop-line 250ms ease-out calc(1500ms + var(--i) * 90ms) backwards;
+}
+.laptop__line:nth-of-type(3) { --i: 2; }
+.laptop__line:nth-of-type(4) { --i: 3; }
+.laptop__line:nth-of-type(5) { --i: 4; }
+.laptop__line:nth-of-type(6) { --i: 5; }
+.laptop__line:nth-of-type(n + 7) { --i: 6; }
+@keyframes laptop-type { from { max-width: 0; } to { max-width: 17ch; } }
+@keyframes laptop-line { from { opacity: 0; } }
+
+/* ---------- falling letters ---------- */
+.laptop__letters {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 410px;
+  pointer-events: none;
+  /* gone by the time the lid is half closed */
+  opacity: calc(1 - 2.5 * var(--p));
+}
+.laptop__screen .laptop__letters { left: -12px; top: -12px; }
+.laptop__fall {
+  left: -320px;
+  height: 560px;
+  transform: translateZ(412px);
+}
+
+@media (min-width: 1024px) {
+  .laptop {
+    --laptop-w: min(56vw, 820px);
+    --laptop-code: 24px;
+    --laptop-drift: 150px;
+    position: absolute;
+    top: calc(50% - 0.37 * var(--laptop-w));
+    left: calc(50% + max(-6vw, -90px));
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .laptop__typed,
+  .laptop__line { animation: none; }
+  .laptop__letters { display: none; }
+}

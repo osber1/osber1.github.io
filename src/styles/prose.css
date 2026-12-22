@@ -40,7 +40,7 @@
   margin: 0 0 1.1em;
   padding: 0 0 0 20px;
   border-left: 3px solid var(--c-blue);
-  color: var(--c-grey);
+  color: var(--c-text-soft);
 }
 
 .prose pre {

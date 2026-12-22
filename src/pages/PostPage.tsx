@@ -18,7 +18,7 @@ export default function PostPage() {
         title={post.title}
         before={
           <div className="page-band__back">
-            <ArrowLink href="/blog" tone="light">{'< back to blog >'}</ArrowLink>
+            <ArrowLink href="/blog" tone="light">Back to blog</ArrowLink>
           </div>
         }
       >

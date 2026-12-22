@@ -109,14 +109,15 @@ export default function Header() {
         <ul className="header__list">
           {nav.map(n => {
             const current = active === n.id ? 'true' : undefined
+            const linkClass = n.cta ? 'header__link header__link--cta' : 'header__link'
             return (
               <li key={n.id}>
                 {isHome ? (
-                  <a className="header__link" href={`#${n.id}`} aria-current={current} onClick={close}>
+                  <a className={linkClass} href={`#${n.id}`} aria-current={current} onClick={close}>
                     {n.label}
                   </a>
                 ) : (
-                  <Link className="header__link" to={`/#${n.id}`} aria-current={current} onClick={close}>
+                  <Link className={linkClass} to={`/#${n.id}`} aria-current={current} onClick={close}>
                     {n.label}
                   </Link>
                 )}

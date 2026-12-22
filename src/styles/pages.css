@@ -35,14 +35,6 @@
 /* ---- Content area ---- */
 .page-content { padding: 56px 0 var(--section-gap); }
 .page-stack { display: grid; gap: var(--grid-gap); }
-.page-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--grid-gap);
-}
-@media (min-width: 900px) {
-  .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (min-width: 768px) {
   .page-content { padding: 96px 0 var(--section-gap); }
 }
@@ -58,7 +50,7 @@
 }
 .tag-list li {
   padding: 4px 14px;
-  border: var(--border-blue);
+  border: 1px solid var(--c-grey);
   border-radius: var(--r-pill);
   color: var(--c-white);
   font-size: 14px;
@@ -125,7 +117,7 @@
   -webkit-appearance: none;
   appearance: none;
 }
-.links-filter__input::placeholder { color: var(--c-grey); opacity: 1; }
+.links-filter__input::placeholder { color: var(--c-text-soft); opacity: 1; }
 .links-filter__input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 .links-filter__input:focus-visible { outline-offset: 2px; }
 
@@ -164,7 +156,7 @@
 }
 .link-row__info {
   display: block;
-  color: var(--c-grey);
+  color: var(--c-text-soft);
   overflow-wrap: anywhere;
 }
 .link-row__host {
@@ -181,14 +173,16 @@
   }
   .link-row__host { text-align: right; }
 }
-.links-empty { margin: 64px 0 0; color: var(--c-grey); }
+.links-empty { margin: 64px 0 0; color: var(--c-text-soft); }
 
 /* ---- 404 / error band ---- */
 .error-band__action { margin-top: 40px; }
 .error-band__action .pill { max-width: 264px; }
-/* the blue primary pill would vanish into the blue glow, so invert it inside the band */
-.page-band .pill--primary { border-color: var(--c-white); background: var(--c-white); color: var(--c-blue); }
-.page-band .pill--primary:hover { border-color: var(--c-pill); background: var(--c-pill); }
+/* the blue primary pill would vanish into the blue glow, so invert it inside the band and in Contact */
+.page-band .pill--primary,
+.contact .pill--primary { border-color: var(--c-white); background: var(--c-white); color: var(--c-blue); }
+.page-band .pill--primary:hover,
+.contact .pill--primary:hover { border-color: var(--c-pill); background: var(--c-pill); }
 .error-band__detail {
   max-width: 760px;
   max-height: 240px;
@@ -202,3 +196,5 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.page-band .eyebrow { color: var(--c-grey-light); }

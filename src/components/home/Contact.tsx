@@ -1,23 +1,17 @@
 import { profile } from '../../data/profile'
-import SectionHeading from '../ui/SectionHeading'
 import PillLink from '../ui/PillLink'
+import SectionHeading from '../ui/SectionHeading'
 
 export default function Contact() {
-  const { eyebrow, title, aside, buttons } = profile.contact
+  const { title, text, buttons } = profile.contact
   return (
     <section id="contacts" data-section="contacts" className="contact">
-      <div className="container contact__inner">
-        <SectionHeading eyebrow={eyebrow} title={title} align="left" />
-        <p className="contact__aside" aria-hidden="true">{aside}</p>
+      <div className="container">
+        <SectionHeading title={title} align="left" tone="white" />
+        <p className="contact__text">{text}</p>
         <div className="contact__buttons">
-          {buttons.map((button) => (
-            <PillLink
-              key={button.label}
-              href={button.href}
-              variant={'primary' in button && button.primary ? 'primary' : 'outline'}
-            >
-              {button.label}
-            </PillLink>
+          {buttons.map(button => (
+            <PillLink key={button.label} href={button.href} variant={button.variant}>{button.label}</PillLink>
           ))}
         </div>
       </div>

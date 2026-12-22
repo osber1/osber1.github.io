@@ -1,8 +1,8 @@
 # osber1.github.io
 
-Personal site of Osvaldas Bernatavičius: a one-page portfolio (about, experience, certifications, blog, links, projects) plus a blog and a links page. Live at https://osber1.github.io.
+Personal site of Osvaldas Bernatavičius: a one-page site for freelance clients (about, services, experience, blog, FAQ, contact) plus a blog and a links page. Live at https://osber1.github.io.
 
-Built with React 19, TypeScript, Vite and react-router. The design comes from a Figma file and the home page follows it closely.
+Built with React 19, TypeScript, Vite and react-router. The design started from a Figma file and was refreshed in December 2026.
 
 ## Run it
 
@@ -17,10 +17,11 @@ npm run preview   # serve dist/ locally
 
 | What | Where |
 | --- | --- |
-| Home page copy (about, experience, certification, projects, footer) | `src/data/profile.ts` |
-| Technology logos in the running line | `src/data/profile.ts` and `src/assets/tech/` |
+| Home page copy (services, projects, about, experience, FAQ, contact, footer) | `src/data/profile.ts` |
+| Technology logos | `src/data/profile.ts` and `src/assets/tech/` |
 | Blog posts | `src/content/posts/*.md` |
 | Blog images | `public/images/blog/<post-slug>/` |
+| Link preview image and tags | `public/images/og.png` and `index.html` |
 | Links page data | `src/data/links.json` |
 | Colours, spacing, fonts | `src/styles/tokens.css` |
 | Home sections | `src/components/home/` |

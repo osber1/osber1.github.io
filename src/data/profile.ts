@@ -1,6 +1,5 @@
 import javaSymbol from '../assets/tech-java-symbol.png'
 import javaSymbol2x from '../assets/tech-java-symbol@2x.png'
-import links from './links.json'
 import springBoot from '../assets/tech/springboot.svg'
 import hibernate from '../assets/tech/hibernate.svg'
 import postgresql from '../assets/tech/postgresql.svg'
@@ -12,11 +11,11 @@ import typescript from '../assets/tech/typescript.svg'
 import nestjs from '../assets/tech/nestjs.svg'
 import grafana from '../assets/tech/grafana.svg'
 
-export const nav = [
-  { id: 'home', label: 'Home' }, { id: 'about', label: 'About' }, { id: 'experience', label: 'Experience' },
-  { id: 'certifications', label: 'Certifications' }, { id: 'blog', label: 'Blog' }, { id: 'links', label: 'Links' },
-  { id: 'projects', label: 'Projects' }, { id: 'contacts', label: 'Contacts' },
-] as const                                   // header renders label uppercase via CSS; footer as-is
+// `cta` marks the item the header draws as a button; the footer lists it like the others.
+export const nav: { id: string; label: string; cta?: boolean }[] = [
+  { id: 'about', label: 'About' }, { id: 'services', label: 'Services' }, { id: 'experience', label: 'Experience' },
+  { id: 'blog', label: 'Blog' }, { id: 'faq', label: 'FAQ' }, { id: 'contacts', label: 'Get in touch', cta: true },
+]
 
 export const social = {
   linkedin: 'https://www.linkedin.com/in/osvaldas-bernatavicius',
@@ -25,19 +24,61 @@ export const social = {
   email: 'osvaldas.bernatavicius@gmail.com',
 }
 
+interface FlowNode { name: string; text: string; parts?: string[] }
+
+/** A case study. Client work can be added with no diagram and no links. */
+export interface Project {
+  name: string
+  kind: string
+  summary: string
+  diagram?: { source: FlowNode; targets: (FlowNode & { via: string })[] }
+  points: { title: string; text: string }[]
+  stack: string[]
+  links: { label: string; href: string }[]
+}
+
+interface Job {
+  years: string
+  company: string
+  current?: boolean
+  roles: { title: string; years?: string }[]
+  summary?: string
+}
+
 export const profile = {
   brand: { wordmark: 'OSVALDAS B.', logoSvg: null as string | null },   // set to logo-form.svg import to use Figma "FORM"
   name: 'Osvaldas Bernatavičius',
   hero: {
-    title: ['Senior', 'Back-End Developer'],
-    rotator: { prefix: 'I build with', words: ['Java', 'Spring Boot', 'TypeScript', 'Kubernetes', 'PostgreSQL'] },
-  },                   // rendered "Senior<br/>Back-End Developer"
-  about: {
-    eyebrow: 'a little', title: 'About Me', greeting: 'Hello!',
-    text: 'I am a Senior Software Engineer with more than 5 years of experience. I have experience working with technologies like Java, Spring Boot, Hibernate, PostgreSQL, Redis, Docker, Kubernetes, Pulumi, TypeScript, NestJS, Grafana and ELK stack.',
-    cta: { label: '< get in touch >', href: '#contacts' },
+    title: 'Back-end systems and APIs, built and maintained',
+    intro: {
+      lead: 'I’m Osvaldas Bernatavičius, a senior software engineer.',
+      text: 'Through GILOSA Studio I plan, build, test and deploy back-\u2060end systems for clients, using AI tools.', // \u2060 stops a line break inside "back-end"
+    },
+    actions: [
+      { label: 'Get in touch', href: '#contacts', variant: 'primary' as const },
+      { label: 'What I do', href: '#services', variant: 'light' as const },
+    ],
+    // Shown on the laptop. Keep lines under 36 characters so they fit the screen.
+    screen: {
+      request: 'GET /availability',
+      status: '200 OK',
+      response: { status: 'open', billing: 'hourly', builds: ['APIs', 'back-end'], works_with_ai: true },
+    },
   },
-  technologies: { eyebrow: 'I have', title: ['Experience Working', 'With Technologies Like'],
+  services: {
+    title: 'What I do for clients',
+    items: [
+      { title: 'Plan and build', text: 'Back-end systems and APIs, mostly in Java and Spring Boot, or in TypeScript and NestJS, with PostgreSQL and Redis behind them.' },
+      { title: 'Test and deploy', text: 'Automated tests, then deployment with Docker and Kubernetes. Infrastructure is written as code in Pulumi and monitored in Grafana.' },
+      { title: 'Maintain', text: 'Ongoing maintenance after the launch, by the same person who built it.' },
+    ],
+    note: 'Billed hourly, with clear timelines.',
+  },
+  about: {
+    title: 'About me',
+    text: 'I’m a senior software engineer at VIALET. I also run GILOSA Studio, where I build back-end systems for clients.',
+  },
+  technologies: { title: 'Technologies I work with',
     items: [
       { name: 'Java', src: javaSymbol, src2x: javaSymbol2x as string | undefined },
       { name: 'Spring Boot', src: springBoot, src2x: undefined },
@@ -51,53 +92,73 @@ export const profile = {
       { name: 'NestJS', src: nestjs, src2x: undefined },
       { name: 'Grafana', src: grafana, src2x: undefined },
     ] },
-  experience: { eyebrow: 'MINE', title: 'Work Experience', items: [
-    { years: 'SINCE 2026', role: 'Senior Software Engineer', company: 'VIALET' },
-    { years: 'SINCE 2022', role: 'Freelance Java Developer', company: 'GILOSA Studio' },
-    { years: '2024-2026', role: 'Senior Java Developer', company: '4FINANCE Company' },
-    { years: '2022-2024', role: 'Java Developer', company: '4FINANCE Company' },
-    { years: '2021-2022', role: 'Junior Java Developer', company: '4FINANCE Company' },
-    { years: '2020-2021', role: 'Junior Java Developer', company: 'INTERNATIONAL BUSINESS SETTLEMENT Company' },
-  ] },
-  certification: { eyebrow: '23 September 2022', title: 'Certifications',
-    name: 'Oracle Certified Professional: Java SE 11 Developer',
-    text: 'Oracle’s professional-level certification for Java SE 11. It confirms solid knowledge of the Java language, good coding practices and the features introduced in Java 11.',
-    cta: { label: '< see more >', href: 'https://www.linkedin.com/in/osvaldas-bernatavicius/details/certifications/' } },
-  contact: { eyebrow: 'iT’S important to me',
-    title: ["I'm the head of GILOSA Studio", "and I'm a freelance Java developer,", 'so let’s get in touch and build', 'something new together!'],
-    aside: '< OPEN FOR NEW PROJECTS >',
+  // `summary` is optional: one line about the work in that job.
+  experience: { title: 'Experience', items: [
+    { years: '2026 to now', company: 'VIALET', current: true, roles: [{ title: 'Senior Software Engineer' }],
+      summary: 'Back-end services for a core banking platform, event-driven integrations between them, and AI-assisted tooling for the engineering teams.' },
+    { years: '2022 to now', company: 'GILOSA Studio', current: true, roles: [{ title: 'Freelance Java Developer' }],
+      summary: 'Back-end systems and APIs for clients, from planning to ongoing maintenance.' },
+    { years: '2021 to 2026', company: '4finance', roles: [
+      { title: 'Senior Java Developer', years: '2024–2026' },
+      { title: 'Java Developer', years: '2022–2024' },
+      { title: 'Junior Java Developer', years: '2021–2022' },
+    ],
+      summary: 'Designed, built and maintained Java systems, and looked into how AI could improve productivity.' },
+    { years: '2020 to 2021', company: 'International Business Settlement', roles: [{ title: 'Junior Java Developer' }],
+      summary: 'Connected payment channels to the company’s system, and built microservices that automate payments and client onboarding.' },
+  ] as Job[] },
+  certification: { name: 'Oracle Certified Professional: Java SE 11 Developer', date: 'September 2022' },
+  contact: {
+    title: 'Let’s build something new together',
+    text: 'I’m open for new projects. Email is the fastest way to reach me.',
     buttons: [
-      { label: 'Linkedin', href: social.linkedin }, { label: 'Facebook', href: social.facebook },
-      { label: 'Github', href: social.github }, { label: 'CONTACT ME', href: `mailto:${social.email}`, primary: true },
-    ] },
-  blog: { eyebrow: 'some', title: 'Blog Post', count: 4, more: 'more >' },
-  links: { eyebrow: 'All useful', title: 'Links In One Place', categories: links.categories },
-  projects: { eyebrow: 'Various sample', title: 'Projects', items: [{
-    name: 'Loans project',
-    lines: ['Sample Java project in May 13, 2022', 'This is a project to show my knowledge in creating Spring applications. More detailed documentation can be found in GitHub Repository README.'],
-    cta: { label: '< This is GitHub Repository. >', href: 'https://github.com/osber1/loans' },
-    image: 'java' as const,
-  }] },
-  stats: [
-    { value: 5, suffix: '+', label: 'Years of experience' },
-    { value: 4, suffix: '', label: 'Companies worked with' },
-    { value: 4, suffix: '+', label: 'Years freelancing' },
-    { value: 2, suffix: '+', label: 'Years as a senior engineer' },
-  ],
-  faq: {
-    eyebrow: 'Good to know',
-    title: 'Frequently Asked Questions',
-    items: [
-      { q: 'What do you work with?', a: 'Mostly back-end systems in Java with Spring Boot, Hibernate, PostgreSQL and Redis, deployed with Docker and Kubernetes. Lately I also build with TypeScript, NestJS and Pulumi.' },
-      { q: 'Are you available for freelance work?', a: 'Yes. I run GILOSA Studio, where I plan, build, test and deploy back-end systems and APIs for clients.' },
-      { q: 'What does freelance work with you look like?', a: 'Hourly billing with clear timelines and ongoing maintenance after the launch.' },
-      { q: 'What is your current role?', a: 'I am a Senior Software Engineer at VIALET (since June 2026). Before that I spent five years at 4finance, from Junior to Senior Java Developer.' },
-      { q: 'Are you certified?', a: 'Yes, I am an Oracle Certified Professional: Java SE 11 Developer (September 2022).' },
-      { q: 'How can I contact you?', a: 'Email, LinkedIn, GitHub or Facebook, all linked in the contact section above. Email is the fastest.' },
+      { label: 'Email me', href: `mailto:${social.email}`, variant: 'primary' as const },
+      { label: 'LinkedIn', href: social.linkedin, variant: 'light' as const },
+      { label: 'GitHub', href: social.github, variant: 'light' as const },
     ],
   },
-  footer: { text: 'Osvaldas Bernatavičius Senior Software Engineer with more than 5 years of experience.',
-    quickTitle: 'Quick Link', socialTitle: 'Social Media', company: 'GILOSA MB', rights: 'All rights reserved' },
+  blog: {
+    title: 'Blog', count: 4, more: 'Read the post',
+    linksNote: 'I also keep a list of tools, cheat sheets and blogs that I use.', linksLabel: 'See all links',
+  },
+  links: { title: 'Useful links' },
+  projects: { title: 'Projects', homeTitle: 'Demo project', more: 'See how it works', items: [
+    {
+      name: 'Loans platform',
+      kind: 'Demo project',
+      summary: 'A lending back end where people register, confirm their email, take a loan and postpone it.',
+      diagram: {
+        source: { name: 'Back-office', text: 'Clients, loans and postponements', parts: ['PostgreSQL', 'Redis'] },
+        targets: [
+          { via: 'HTTP: check this loan', name: 'Risk checker', text: 'Approves or rejects each loan' },
+          { via: 'RabbitMQ: send this email', name: 'Notification service', text: 'Emails the activation link' },
+        ],
+      },
+      points: [
+        { title: 'The problem', text: 'No loan may open without a risk check, and no activation email may get lost, even when another service is down.' },
+        { title: 'What I built', text: 'Three Spring Boot services. If the risk checker is down, the loan waits and is checked again later. Emails are saved with the client’s data first, then retried until the queue accepts them.' },
+        { title: 'How it stays reliable', text: 'Tests run against real services in containers. Every change goes through static analysis, coverage checks and a security scan.' },
+      ],
+      stack: ['Java 25', 'Spring Boot', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Docker', 'Kubernetes', 'Argo CD', 'Prometheus', 'Grafana'],
+      links: [
+        { label: 'Application code', href: 'https://github.com/osber1/loans' },
+        { label: 'Infrastructure code', href: 'https://github.com/osber1/loans-infra' },
+      ],
+    },
+  ] as Project[] },
+  stats: [
+    { value: '6+', label: 'years as a software engineer' },
+    { value: '4+', label: 'years of freelance work' },
+  ],
+  faq: {
+    title: 'Common questions',
+    items: [
+      { q: 'What do you work with?', a: 'Mostly back-end systems in Java with Spring Boot, Hibernate, PostgreSQL and Redis, deployed with Docker and Kubernetes. Lately I also build with TypeScript, NestJS and Pulumi, and I use AI tools in my work.' },
+      { q: 'Are you available for freelance work?', a: 'Yes. I run GILOSA Studio, where I plan, build, test and deploy back-end systems and APIs for clients.' },
+      { q: 'What does freelance work with you look like?', a: 'Hourly billing with clear timelines and ongoing maintenance after the launch.' },
+      { q: 'How can I contact you?', a: 'Email is the fastest. You can also find me on LinkedIn and GitHub. All three are linked below.' },
+    ],
+  },
+  footer: { text: 'Osvaldas Bernatavičius, senior software engineer with more than 6 years of experience.',
+    quickTitle: 'Quick links', socialTitle: 'Social media', company: 'GILOSA MB', rights: 'All rights reserved' },
 }
-
-export type Project = (typeof profile.projects.items)[number]

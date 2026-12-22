@@ -1,14 +1,12 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 
 const SELECTOR = [
-  '.sh', '.stats__item', '.about__card', '.experience__row', '.cert-card', '.contact__buttons',
-  '.blog-card', '.links-grid .pill', '.project-card', '.faq__item', '.marquee',
+  '.sh', '.tile', '.job', '.contact__buttons', '.more-row', '.demo-card',
+  '.blog-card', '.service', '.case', '.faq__item',
 ].join(',')
 
 /** Fade-and-rise elements into view as they are scrolled to. */
-export function useReveal() {
-  const { pathname } = useLocation()
+export function useReveal(pathname: string) {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
     const io = new IntersectionObserver(

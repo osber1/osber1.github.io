@@ -37,8 +37,8 @@ React 19, TypeScript (strict), Vite, react-router-dom v7 (`BrowserRouter`), `rea
 
 - Images below the fold use `loading="lazy"`. In automated screenshots, scroll through the page first or they will show up blank.
 - The floating nav covers content near the top of the viewport. Scroll targets need extra top margin (`section[id]` has `scroll-margin-top`).
-- `npm run build` copies `dist/index.html` to `dist/404.html` for GitHub Pages deep links. Keep that step.
-- The link preview image is `public/images/og.png` (1200x630) and its tags are in `index.html`. Every page shares the same preview because the site is not rendered on a server.
+- After the Vite build, `scripts/create-pages.mjs` writes one HTML file per page (such as `dist/blog/mac-setup.html`) with its own title and preview tags, because GitHub Pages answers 404 for paths without a file. Posts are picked up automatically. When you add a route, add it to the list in that script. `404.html` is still the fallback for unknown paths.
+- The link preview image is `public/images/og.png` (1200x630) and its tags are in `index.html`. Every page uses the same image; titles and descriptions differ per page.
 
 ## Git
 

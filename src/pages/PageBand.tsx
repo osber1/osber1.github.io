@@ -2,8 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import SectionHeading from '../components/ui/SectionHeading'
 import Glow from '../components/ui/Glow'
 import glowHero from '../assets/glow-hero.svg'
-
-const siteTitle = document.title // from index.html, used on the home page
+import { profile } from '../data/profile'
 
 interface Props {
   eyebrow?: string
@@ -19,8 +18,8 @@ interface Props {
 // It has no router dependency, so it is safe to render from an error boundary.
 export default function PageBand({ eyebrow, title, lead, before, full = false, children }: Props) {
   useEffect(() => {
-    document.title = `${title} | ${siteTitle}`
-    return () => { document.title = siteTitle }
+    document.title = `${title} | ${profile.name}`
+    return () => { document.title = profile.name }
   }, [title])
   return (
     <div className={full ? 'page-band page-band--full' : 'page-band'}>

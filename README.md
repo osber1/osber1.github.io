@@ -46,4 +46,4 @@ Put images in `public/images/blog/<post-slug>/` and reference them as `/images/b
 
 ## Deploy
 
-Every push to `main` runs the **Deploy to GitHub Pages** workflow (`.github/workflows/deploy.yml`). The build also copies `index.html` to `404.html`, so direct links like `/blog/mac-setup` work on GitHub Pages.
+Every push to `main` runs the **Deploy to GitHub Pages** workflow (`.github/workflows/deploy.yml`). The build also creates an HTML file for each page (`scripts/create-pages.mjs`), so direct links like `/blog/mac-setup` work on GitHub Pages.

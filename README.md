@@ -42,6 +42,8 @@ summary: "One sentence shown on the blog cards."
 Post body in Markdown. Code blocks are highlighted.
 ```
 
+Start headings at `##`, because the title is the page's only `#` heading.
+
 Put images in `public/images/blog/<post-slug>/` and reference them as `/images/blog/<post-slug>/name.webp`.
 
 ## Deploy

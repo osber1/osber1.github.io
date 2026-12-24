@@ -9,7 +9,6 @@
   --c-text-soft: #5c5c5c;    /* not in Figma: body text on light backgrounds, 6:1 */
   --c-grey-light: #dadada;   /* logo, vertical CTA text, copyright */
   --c-pill: #e6e6e6;         /* nav pill bg */
-  --c-text-on-dark: #ffffff;
 
   /* typography */
   --font-sans: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -51,7 +50,6 @@
   --pill-h: 52px;
 
   /* effects */
-  --glow-blur: 66px;   /* CSS-fallback blur that best matches Figma's layer blur 157.4 (see §3.0) */
   --focus-ring: 2px solid var(--c-blue);
 }
 @media (min-width: 768px)  { :root { --gutter: 40px; } }

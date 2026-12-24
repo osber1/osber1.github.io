@@ -276,7 +276,7 @@
     --laptop-code: 24px;
     --laptop-drift: 150px;
     position: absolute;
-    top: calc(50% - 0.37 * var(--laptop-w));
+    top: max(124px, calc(50% - 0.37 * var(--laptop-w))); /* the menu ends at 100px */
     left: calc(50% + max(-6vw, -90px));
     margin: 0;
   }

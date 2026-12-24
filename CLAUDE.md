@@ -37,11 +37,13 @@ React 19, TypeScript (strict), Vite, react-router-dom v7 (`BrowserRouter`), `rea
 
 - Images below the fold use `loading="lazy"`. In automated screenshots, scroll through the page first or they will show up blank.
 - The floating nav covers content near the top of the viewport. Scroll targets need extra top margin (`section[id]` has `scroll-margin-top`).
+- Every page is pre-rendered: `scripts/create-pages.mjs` runs `src/entry-server.tsx` in Node and `src/main.tsx` hydrates the result. The first render must match in both places, so read `window`, the URL hash, the date and similar only in effects (see `LinksPage.tsx` and `Footer.tsx`). `404.html` has no content of its own and renders in the browser.
+- The script also writes `sitemap.xml` and the canonical links.
 - After the Vite build, `scripts/create-pages.mjs` writes one HTML file per page (such as `dist/blog/mac-setup.html`) with its own title and preview tags, because GitHub Pages answers 404 for paths without a file. Posts are picked up automatically. When you add a route, add it to the list in that script. `404.html` is still the fallback for unknown paths.
 - The link preview image is `public/images/og.jpg` (1200x630) and its tags are in `index.html`. Every page uses the same image; titles and descriptions differ per page.
 
 - `scripts/create-pages.mjs` also adds preload tags for the three Sora files the hero needs. If you change the fonts, update the list there.
-- `src/hooks/useScrollPosition.ts` handles all scrolling on navigation: new pages open at the top or their `#section`; Back, Forward and reload restore the old position. Browser scroll restoration is off.
+- `src/hooks/useScrollPosition.ts` handles all scrolling on navigation: new pages open at the top or their `#section`; Back, Forward and reload restore the old position. Browser scroll restoration is off, except for reloads. The hook also moves focus to the new page's `<h1>`, so every page needs one, inside `<main id="main">`.
 - The Markdown and highlighting libraries load only on post pages (`src/components/PostBody.tsx`). Do not import them elsewhere.
 
 ## Git

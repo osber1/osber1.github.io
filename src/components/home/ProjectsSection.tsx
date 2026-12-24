@@ -36,7 +36,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="case">
       <header className="case__head">
-        <h3 className="case__title">{project.name}</h3>
+        <h2 className="case__title">{project.name}</h2>
         <p className="case__kind">{project.kind}</p>
         <p className="case__summary">{project.summary}</p>
       </header>

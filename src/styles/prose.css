@@ -29,6 +29,8 @@
   line-height: var(--lh-h3);
   color: var(--c-black);
 }
+/* posts start at h2, because the title is the h1 */
+.prose h3,
 .prose h4 { font-size: var(--fs-body); line-height: 24px; }
 .prose a { color: var(--c-blue); text-decoration: underline; text-underline-offset: 2px; }
 .prose a:hover { text-decoration-thickness: 2px; }

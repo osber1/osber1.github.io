@@ -12,13 +12,13 @@ export default function PostPage() {
   const post = posts.find(p => p.slug === slug)
   if (!post) return <NotFound />
   return (
-    <main>
+    <main id="main">
       <PageBand
         eyebrow={`${formatDate(post.date)} · ${post.category}`}
         title={post.title}
         before={
           <div className="page-band__back">
-            <ArrowLink href="/blog" tone="light">Back to blog</ArrowLink>
+            <ArrowLink href="/blog">Back to blog</ArrowLink>
           </div>
         }
       >

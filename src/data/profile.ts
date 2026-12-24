@@ -46,7 +46,7 @@ interface Job {
 }
 
 export const profile = {
-  brand: { wordmark: 'OSVALDAS B.', logoSvg: null as string | null },   // set to logo-form.svg import to use Figma "FORM"
+  brand: { wordmark: 'OSVALDAS B.' },
   name: 'Osvaldas Bernatavičius',
   hero: {
     title: 'Back-end systems and APIs, built and maintained',

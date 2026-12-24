@@ -7,13 +7,13 @@ summary: "My new Mac setup: a Brewfile with all apps and tools, a few manual ins
 ---
 Everything I install and change on a fresh Mac, in one place.
 
-### Install Homebrew
+## Install Homebrew
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-### Install tools
+## Install tools
 
 Save this as `Brewfile`:
 
@@ -60,27 +60,27 @@ eval "$(atuin init zsh)"
 EOF
 ```
 
-### App setup
+## App setup
 
-#### AutoRaise
+### AutoRaise
 
 Focus the window under the mouse pointer without clicking.
 
 ![AutoRaise preferences](/images/blog/mac-setup/autoraise.webp)
 
-#### Doll
+### Doll
 
 Shows the Dock notification badges in the menu bar.
 
 ![Doll preferences](/images/blog/mac-setup/doll.webp)
 
-### Manual install
+## Manual install
 
 - [AutoRaise](https://github.com/sbmpost/AutoRaise/releases)
 - [Codex app](https://developers.openai.com/codex/app/)
 - [Logi Options+](https://www.logitech.com/en-eu/software/logi-options-plus)
 
-### macOS settings
+## macOS settings
 
 ```bash
 # Dock: minimize windows into the app icon, hide recent apps

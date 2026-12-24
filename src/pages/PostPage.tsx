@@ -1,11 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { useParams } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import rehypeHighlight from 'rehype-highlight'
 import { formatDate, posts } from '../posts'
 import ArrowLink from '../components/ui/ArrowLink'
 import PageBand from './PageBand'
 import NotFound from './NotFound'
+
+const PostBody = lazy(() => import('../components/PostBody'))
 
 export default function PostPage() {
   const { slug } = useParams()
@@ -31,7 +31,9 @@ export default function PostPage() {
       <div className="container">
         <article className="post-card">
           <div className="prose">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>{post.body}</ReactMarkdown>
+            <Suspense fallback={<div className="prose__loading" />}>
+              <PostBody body={post.body} />
+            </Suspense>
           </div>
         </article>
       </div>

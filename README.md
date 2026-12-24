@@ -21,7 +21,7 @@ npm run preview   # serve dist/ locally
 | Technology logos | `src/data/profile.ts` and `src/assets/tech/` |
 | Blog posts | `src/content/posts/*.md` |
 | Blog images | `public/images/blog/<post-slug>/` |
-| Link preview image and tags | `public/images/og.png` and `index.html` |
+| Link preview image and tags | `public/images/og.jpg` and `index.html` |
 | Links page data | `src/data/links.json` |
 | Colours, spacing, fonts | `src/styles/tokens.css` |
 | Home sections | `src/components/home/` |

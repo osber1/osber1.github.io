@@ -2,8 +2,7 @@ import { profile } from '../../data/profile'
 import SectionHeading from '../ui/SectionHeading'
 import portrait from '../../assets/about-portrait.webp'
 import portrait12x from '../../assets/about-portrait@1.2x.webp'
-import badge from '../../assets/cert-ocp-java-se-11.png'
-import badge2x from '../../assets/cert-ocp-java-se-11@2x.png'
+import badge from '../../assets/cert-ocp-java-se-11@2x.webp'
 
 /** One grid for the bio, numbers, technologies and certificate. The tile ids keep old section links working. */
 export default function About() {
@@ -53,7 +52,6 @@ export default function About() {
           <div id="certifications" className="tile tile--cert">
             <img
               src={badge}
-              srcSet={`${badge} 1x, ${badge2x} 2x`}
               width={148}
               height={148}
               alt=""

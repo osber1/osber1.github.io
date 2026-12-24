@@ -38,7 +38,11 @@ React 19, TypeScript (strict), Vite, react-router-dom v7 (`BrowserRouter`), `rea
 - Images below the fold use `loading="lazy"`. In automated screenshots, scroll through the page first or they will show up blank.
 - The floating nav covers content near the top of the viewport. Scroll targets need extra top margin (`section[id]` has `scroll-margin-top`).
 - After the Vite build, `scripts/create-pages.mjs` writes one HTML file per page (such as `dist/blog/mac-setup.html`) with its own title and preview tags, because GitHub Pages answers 404 for paths without a file. Posts are picked up automatically. When you add a route, add it to the list in that script. `404.html` is still the fallback for unknown paths.
-- The link preview image is `public/images/og.png` (1200x630) and its tags are in `index.html`. Every page uses the same image; titles and descriptions differ per page.
+- The link preview image is `public/images/og.jpg` (1200x630) and its tags are in `index.html`. Every page uses the same image; titles and descriptions differ per page.
+
+- `scripts/create-pages.mjs` also adds preload tags for the three Sora files the hero needs. If you change the fonts, update the list there.
+- `src/hooks/useScrollPosition.ts` handles all scrolling on navigation: new pages open at the top or their `#section`; Back, Forward and reload restore the old position. Browser scroll restoration is off.
+- The Markdown and highlighting libraries load only on post pages (`src/components/PostBody.tsx`). Do not import them elsewhere.
 
 ## Git
 

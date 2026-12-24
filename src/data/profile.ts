@@ -52,7 +52,7 @@ export const profile = {
     title: 'Back-end systems and APIs, built and maintained',
     intro: {
       lead: 'I’m Osvaldas Bernatavičius, a senior software engineer.',
-      text: 'Through GILOSA Studio I plan, build, test and deploy back-\u2060end systems for clients, using AI tools.', // \u2060 stops a line break inside "back-end"
+      text: 'Through GILOSA Studio I plan, build, test and deploy back-\u2060end systems for clients.', // \u2060 stops a line break inside "back-end"
     },
     actions: [
       { label: 'Get in touch', href: '#contacts', variant: 'primary' as const },
@@ -109,8 +109,8 @@ export const profile = {
   ] as Job[] },
   certification: { name: 'Oracle Certified Professional: Java SE 11 Developer', date: 'September 2022' },
   contact: {
-    title: 'Let’s build something new together',
-    text: 'I’m open for new projects. Email is the fastest way to reach me.',
+    title: 'Tell me about your project',
+    text: 'I’m open to new projects. Email me what you need and when you need it.',
     buttons: [
       { label: 'Email me', href: `mailto:${social.email}`, variant: 'primary' as const },
       { label: 'LinkedIn', href: social.linkedin, variant: 'light' as const },

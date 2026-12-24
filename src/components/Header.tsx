@@ -6,9 +6,10 @@ import Logo from './ui/Logo'
 
 const SPY_IDS = nav.map(n => n.id)
 
-export default function Header() {
+/** `shownPath` is the page on screen. During a page transition it changes a little later than the URL. */
+export default function Header({ shownPath }: { shownPath: string }) {
   const { pathname, hash } = useLocation()
-  const isHome = pathname === '/'
+  const isHome = shownPath === '/'
   const active = useScrollSpy(isHome ? SPY_IDS : [])
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)

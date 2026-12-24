@@ -38,12 +38,6 @@
     },
     {
       "category": "id_usefullink",
-      "title": "freemediaheckyeah",
-      "url": "https://fmhy.net",
-      "info": "The largest collection of free stuff on the internet!"
-    },
-    {
-      "category": "id_usefullink",
       "title": "Learn X in Y minutes",
       "url": "https://learnxinyminutes.com",
       "info": "Small code snippets."
@@ -82,7 +76,7 @@
       "category": "id_training",
       "title": "Hacksplaining",
       "url": "https://www.hacksplaining.com",
-      "info": "Coding games."
+      "info": "Interactive web security lessons."
     },
     {
       "category": "id_training",

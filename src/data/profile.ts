@@ -155,8 +155,7 @@ export const profile = {
     items: [
       { q: 'What do you work with?', a: 'Mostly back-end systems in Java with Spring Boot, Hibernate, PostgreSQL and Redis, deployed with Docker and Kubernetes. Lately I also build with TypeScript, NestJS and Pulumi, and I use AI tools in my work.' },
       { q: 'Are you available for freelance work?', a: 'Yes. I run GILOSA Studio, where I plan, build, test and deploy back-end systems and APIs for clients.' },
-      { q: 'What does freelance work with you look like?', a: 'Hourly billing with clear timelines and ongoing maintenance after the launch.' },
-      { q: 'How can I contact you?', a: 'Email is the fastest. You can also find me on LinkedIn and GitHub. All three are linked below.' },
+      { q: 'What does freelance work with you look like?', a: 'I bill by the hour and agree the timeline with you before I start. After the launch I can keep maintaining the system.' },
     ],
   },
   footer: { text: 'Osvaldas Bernatavičius, senior software engineer with more than 6 years of experience.',

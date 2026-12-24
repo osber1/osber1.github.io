@@ -50,7 +50,7 @@ export function ErrorBand({
   children?: ReactNode
 }) {
   return (
-    <main>
+    <main id="main">
       <PageBand eyebrow={eyebrow} title={title} lead={lead} full>
         {detail && <pre className="error-band__detail">{detail}</pre>}
         {children && <div className="error-band__action">{children}</div>}

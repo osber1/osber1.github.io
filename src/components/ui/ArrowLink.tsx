@@ -4,11 +4,10 @@ import { Link } from 'react-router-dom'
 interface Props {
   href: string
   children: ReactNode
-  tone: 'light' | 'dark' | 'blue'
 }
 
-export default function ArrowLink({ href, children, tone }: Props) {
-  const className = `arrow-link arrow-link--${tone}`
+export default function ArrowLink({ href, children }: Props) {
+  const className = 'arrow-link'
   if (href.startsWith('/')) return <Link to={href} className={className}>{children}</Link>
   const external = href.startsWith('http')
   return (

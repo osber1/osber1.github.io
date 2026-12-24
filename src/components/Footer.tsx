@@ -11,6 +11,11 @@ const socials = [
   { label: 'GitHub', href: social.github, icon: githubIcon },
 ]
 
+// The HTML holds the year of the last build; correct it in the browser.
+const showYear = (el: HTMLElement | null) => {
+  if (el) el.textContent = String(new Date().getFullYear())
+}
+
 export default function Footer() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
@@ -60,7 +65,7 @@ export default function Footer() {
 
       <div className="footer__bar">
         <div className="container footer__bar-inner">
-          <span className="footer__rights">{new Date().getFullYear()} {footer.rights}</span>
+          <span className="footer__rights"><span ref={showYear} suppressHydrationWarning>{new Date().getFullYear()}</span> {footer.rights}</span>
           <span className="footer__company">{footer.company}</span>
         </div>
       </div>

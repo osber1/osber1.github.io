@@ -4,7 +4,7 @@ import PageBand from './PageBand'
 
 export default function ProjectsPage() {
   return (
-    <main>
+    <main id="main">
       <PageBand title={profile.projects.title} />
       <section className="page-content" aria-label="All projects">
         <div className="container page-stack">

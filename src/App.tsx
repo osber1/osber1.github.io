@@ -1,4 +1,4 @@
-import { Component, type ReactNode } from 'react'
+import { Component, type MouseEvent, type ReactNode } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -39,13 +39,23 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   }
 }
 
+// Moves focus only: following the link would add a history entry.
+function skipToContent(e: MouseEvent) {
+  const main = document.getElementById('main')
+  if (!main) return
+  e.preventDefault()
+  main.tabIndex = -1
+  main.focus()
+}
+
 export default function App() {
   const location = usePageTransition()
   const { pathname } = location
-  useReveal(pathname)
   useScrollPosition(location)
+  useReveal(pathname)
   return (
     <>
+      <a className="skip-link" href="#main" onClick={skipToContent}>Skip to content</a>
       <Header shownPath={pathname} />
       <ErrorBoundary key={pathname}>
         <Routes location={location}>

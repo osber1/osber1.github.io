@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import links from '../data/links.json'
 import { profile } from '../data/profile'
@@ -12,9 +12,13 @@ const hostname = (url: string) => {
   }
 }
 
+const noSubscribe = () => () => {}
+
 export default function LinksPage() {
   const [q, setQ] = useState('')
-  const { hash } = useLocation()
+  const location = useLocation()
+  // The ready-made HTML has no hash, so the first render must not use it either.
+  const hash = useSyncExternalStore(noSubscribe, () => location.hash, () => '')
   const needle = q.trim().toLowerCase()
   const groups = links.categories.map(cat => ({
     cat,
@@ -22,7 +26,7 @@ export default function LinksPage() {
   }))
   const visible = groups.filter(g => g.items.length)
   return (
-    <main>
+    <main id="main">
       <PageBand title={profile.links.title} />
       <div className="page-content">
         <div className="container">

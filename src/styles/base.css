@@ -21,6 +21,21 @@ section[id] { scroll-margin-top: 120px; }
 /* blue on black is only 2.1:1, so dark areas get a white ring */
 .hero, .contact, .page-band, .case { --focus-ring: 2px solid var(--c-white); }
 :focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+/* only focused by script, after a page change or the skip link */
+[tabindex='-1']:focus-visible { outline: none; }
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: var(--gutter);
+  z-index: 70;
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-blue);
+}
+.skip-link:not(:focus) { transform: translateY(-200%); }
+.skip-link:focus-visible { outline-color: var(--c-white); }
 
 .sr-only {
   position: absolute;
@@ -41,7 +56,6 @@ section[id] { scroll-margin-top: 120px; }
   margin-left: max(var(--gutter), calc(50% - 570px));
   margin-right: max(var(--gutter), calc(50% - 576px));
 }
-.center-block { text-align: center; }
 
 /* Section heading: eyebrow + H2 */
 .sh--left { text-align: left; }
@@ -64,9 +78,6 @@ section[id] { scroll-margin-top: 120px; }
 }
 .h2--white { color: var(--c-white); }
 .sh .eyebrow + .h2 { margin-top: var(--eyebrow-gap); }
-@media (min-width: 1024px) {
-  .sh--lines .line { display: block; }
-}
 
 /* Pill buttons / link pills */
 .pill {
@@ -98,11 +109,8 @@ section[id] { scroll-margin-top: 120px; }
   text-decoration: underline;
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
-  transition: color 150ms;
+  color: var(--c-white);
 }
-.arrow-link--light { color: var(--c-white); }
-.arrow-link--dark { color: var(--c-black); }
-.arrow-link--blue { color: var(--c-blue); }
 
 /* Wordmark */
 .logo {

@@ -4,11 +4,11 @@ import { formatDate, posts, type Post } from '../../posts'
 import SectionHeading from '../ui/SectionHeading'
 import PillLink from '../ui/PillLink'
 
-export function BlogCard({ post }: { post: Post }) {
+export function BlogCard({ post, as: Title = 'h3' }: { post: Post; as?: 'h2' | 'h3' }) {
   return (
     <Link to={`/blog/${post.slug}`} className="blog-card">
       <time dateTime={post.date} className="blog-card__date">{formatDate(post.date)}</time>
-      <h3 className="blog-card__title">{post.title}</h3>
+      <Title className="blog-card__title">{post.title}</Title>
       <p className="blog-card__summary">{post.summary}</p>
       <span className="blog-card__more">{profile.blog.more}</span>
     </Link>

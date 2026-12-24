@@ -18,6 +18,8 @@ h1, h2, h3 { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 section[id] { scroll-margin-top: 120px; }
+/* blue on black is only 2.1:1, so dark areas get a white ring */
+.hero, .contact, .page-band, .case { --focus-ring: 2px solid var(--c-white); }
 :focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 
 .sr-only {

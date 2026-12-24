@@ -4,6 +4,9 @@
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
+// Fonts of the first screen. Loading them early stops the headline from shifting. Latin-ext has the "č".
+const preloadFonts = ['sora-latin-400-normal', 'sora-latin-600-normal', 'sora-latin-ext-600-normal']
+
 const site = 'https://osber1.github.io'
 const postsDir = 'src/content/posts'
 
@@ -24,7 +27,14 @@ for (const file of readdirSync(postsDir).filter(f => f.endsWith('.md'))) {
 }
 
 const escape = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const index = readFileSync('dist/index.html', 'utf8')
+const assets = readdirSync('dist/assets')
+const preloads = preloadFonts.map(name => {
+  const file = assets.find(f => f.startsWith(`${name}-`) && f.endsWith('.woff2'))
+  if (!file) throw new Error(`No ${name} font in dist/assets`)
+  return `    <link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />\n`
+})
+const index = readFileSync('dist/index.html', 'utf8').replace('  </head>', () => `${preloads.join('')}  </head>`)
+writeFileSync('dist/index.html', index)
 const siteTitle = index.match(/<title>(.*?)<\/title>/)[1]
 
 for (const { path, title, description, type = 'website' } of pages) {

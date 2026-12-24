@@ -1,4 +1,4 @@
-import { Component, useEffect, type ReactNode } from 'react'
+import { Component, type ReactNode } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -10,6 +10,7 @@ import LinksPage from './pages/LinksPage'
 import NotFound from './pages/NotFound'
 import { usePageTransition } from './hooks/usePageTransition'
 import { useReveal } from './hooks/useReveal'
+import { useScrollPosition } from './hooks/useScrollPosition'
 import { ErrorBand } from './pages/PageBand'
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
@@ -40,23 +41,12 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
 
 export default function App() {
   const location = usePageTransition()
-  const { pathname, hash } = location
+  const { pathname } = location
   useReveal(pathname)
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      return
-    }
-    let id = hash.slice(1)
-    try {
-      id = decodeURIComponent(id)
-    } catch {}
-    const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-    return () => cancelAnimationFrame(raf)
-  }, [pathname, hash])
+  useScrollPosition(location)
   return (
     <>
-      <Header />
+      <Header shownPath={pathname} />
       <ErrorBoundary key={pathname}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />

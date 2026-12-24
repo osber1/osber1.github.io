@@ -10,6 +10,8 @@
   color: var(--c-black);
   overflow-wrap: break-word;
 }
+/* keeps the footer off screen while the post body loads */
+.prose__loading { min-height: 100vh; }
 .prose > :first-child { margin-top: 0; }
 .prose > :last-child { margin-bottom: 0; }
 
